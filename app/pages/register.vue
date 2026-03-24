@@ -1,5 +1,5 @@
 <script setup>
-import { registerSchema } from '~/shared/schemas/auth'
+import { registerSchema } from '../../../shared/schemas/auth'
 
 const toast = useToast()
 const { loggedIn, ready, fetch: refreshSession } = useUserSession()

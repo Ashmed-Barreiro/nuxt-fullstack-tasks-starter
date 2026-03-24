@@ -1,6 +1,6 @@
-import { db } from '~/server/db'
-import { tasks } from '~/server/db/schema'
-import { taskSchema } from '~/shared/schemas/task'
+import { db } from '../../../server/db/index'
+import { tasks } from '../../../server/db/schema'
+import { taskSchema } from '../../../shared/schemas/task'
 
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event)

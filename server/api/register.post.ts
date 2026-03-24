@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
-import { db } from '~/server/db'
-import { users } from '~/server/db/schema'
-import { registerSchema } from '~/shared/schemas/auth'
+import { db } from '../db/index'
+import { users } from '../db/schema'
+import { registerSchema } from '../../shared/schemas/auth'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const [createdUser] = await db
+  const createdUsers = await db
     .insert(users)
     .values({
       name: parsed.name,
@@ -28,6 +28,15 @@ export default defineEventHandler(async (event) => {
       passwordHash: await hashPassword(parsed.password)
     })
     .returning()
+
+  const createdUser = createdUsers[0]
+
+  if (!createdUser) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'No se pudo crear el usuario'
+    })
+  }
 
   await setUserSession(event, {
     user: {

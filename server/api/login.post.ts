@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
-import { db } from '~/server/db'
-import { users } from '~/server/db/schema'
-import { loginSchema } from '~/shared/schemas/auth'
+import { db } from "../db/index"
+import { users } from "../db/schema"
+import { loginSchema } from '../../shared/schemas/auth'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)

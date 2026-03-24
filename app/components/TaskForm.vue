@@ -1,25 +1,28 @@
-<script setup >
-import  { FormSubmitEvent } from '@nuxt/ui'
-import { taskSchema, TaskInput } from '~/shared/schemas/task'
+<script setup>
+import { taskSchema } from '~~/shared/schemas/task'
 
-const props = withDefaults(defineProps<{
-  initialData?: Partial<TaskInput> | null
-  submitLabel?: string
-  loading?: boolean
-  showCancel?: boolean
-}>(), {
-  initialData: null,
-  submitLabel: 'Guardar',
-  loading: false,
-  showCancel: false
+const props = defineProps({
+  initialData: {
+    type: Object,
+    default: null
+  },
+  submitLabel: {
+    type: String,
+    default: 'Guardar'
+  },
+  loading: {
+    type: Boolean,
+    default: false
+  },
+  showCancel: {
+    type: Boolean,
+    default: false
+  }
 })
 
-const emit = defineEmits<{
-  submit: [TaskInput]
-  cancel: []
-}>()
+const emit = defineEmits(['submit', 'cancel'])
 
-const state = reactive<TaskInput>({
+const state = reactive({
   title: '',
   description: '',
   completed: false
@@ -33,7 +36,7 @@ function syncState() {
 
 watch(() => props.initialData, syncState, { immediate: true, deep: true })
 
-async function onSubmit(event: FormSubmitEvent<TaskInput>) {
+function onSubmit(event) {
   emit('submit', event.data)
 }
 </script>
@@ -41,7 +44,7 @@ async function onSubmit(event: FormSubmitEvent<TaskInput>) {
 <template>
   <UForm :schema="taskSchema" :state="state" class="space-y-4" @submit="onSubmit">
     <UFormField label="Título" name="title">
-      <UInput v-model="state.title" placeholder="Ej: Preparar entrega de Nuxt" class="w-full" />
+      <UInput v-model="state.title" placeholder="Ej: Preparar entrega" class="w-full" />
     </UFormField>
 
     <UFormField label="Descripción" name="description">
@@ -56,7 +59,7 @@ async function onSubmit(event: FormSubmitEvent<TaskInput>) {
     <UCheckbox
       v-model="state.completed"
       label="Marcar como completada"
-      description="Puedes cambiar este estado también al editar."
+      description="Puedes cambiar este estado más tarde."
     />
 
     <div class="flex flex-wrap gap-3 pt-2">
